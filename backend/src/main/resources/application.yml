@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: docu-insight
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/docuinsight}
+    username: ${DB_USERNAME:docuinsight}
+    password: ${DB_PASSWORD:docuinsight_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 8MB
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  integrations:
+    ocr: ${OCR_PROVIDER:mock}
+    ai: ${AI_PROVIDER:mock}
+  google:
+    gemini-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-2.5-flash}
+    vision-key: ${GOOGLE_VISION_API_KEY:}
+  allowed-origin: ${APP_ALLOWED_ORIGIN:http://localhost:4200}

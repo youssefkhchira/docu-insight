@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: docu-insight-postgres
+    environment:
+      POSTGRES_DB: docuinsight
+      POSTGRES_USER: docuinsight
+      POSTGRES_PASSWORD: docuinsight_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - docuinsight_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docuinsight -d docuinsight"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  docuinsight_pgdata:
